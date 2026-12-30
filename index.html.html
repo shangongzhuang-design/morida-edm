@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MORIDA｜產品使用指南</title>
+
+<style>
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;
+  background:#f4f4f4;
+}
+.wrap{
+  max-width:1080px;
+  margin:auto;
+  padding:24px;
+}
+h1{
+  text-align:center;
+  color:#b3002d;
+}
+.grid{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.card{
+  background:#fff;
+  border-radius:16px;
+  padding:20px;
+  width:240px;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.1);
+}
+#view{
+  margin-top:32px;
+}
+
+/* 影片 */
+.video{
+  max-width:420px;
+  margin:20px auto;
+  text-align:center;
+}
+.video img{
+  width:100%;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.15);
+}
+
+/* 返回鍵（右上） */
+.back-btn{
+  position:fixed;
+  top:16px;
+  right:16px;
+  background:#fff;
+  border-radius:999px;
+  padding:10px 16px;
+  font-weight:600;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+  cursor:pointer;
+  display:none;
+  z-index:999;
+}
+</style>
+</head>
+
+<body>
+
+<div class="back-btn" onclick="backToMenu()">← 回到上一頁</div>
+
+<div class="wrap">
+
+<h1>MORIDA 產品操作指南</h1>
+
+<div id="menu" class="grid">
+  <div class="card" onclick="show('p1')">旋擊按摩儀</div>
+  <div class="card" onclick="show('p2')">健康能量梳</div>
+</div>
+
+<div id="view"></div>
+
+<!-- 旋擊按摩儀 -->
+<div id="p1" style="display:none">
+  <h2>旋擊按摩儀</h2>
+  <div class="video">
+    <a href="https://www.youtube.com/watch?v=nzwhoRzEmvw" target="_blank">
+      <img src="https://img.youtube.com/vi/nzwhoRzEmvw/hqdefault.jpg">
+    </a>
+    <div>▶ 點擊觀看操作教學影片</div>
+  </div>
+</div>
+
+<!-- 健康能量梳 -->
+<div id="p2" style="display:none">
+  <h2>健康能量梳</h2>
+  <div class="video">
+    <a href="https://www.youtube.com/watch?v=c0hBzFycHUA" target="_blank">
+      <img src="https://img.youtube.com/vi/c0hBzFycHUA/hqdefault.jpg">
+    </a>
+    <div>▶ 點擊觀看操作教學影片</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function show(id){
+  document.getElementById('view').innerHTML =
+    document.getElementById(id).innerHTML;
+  document.getElementById('menu').style.display = 'none';
+  document.querySelector('.back-btn').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function backToMenu(){
+  document.getElementById('view').innerHTML = '';
+  document.getElementById('menu').style.display = 'flex';
+  document.querySelector('.back-btn').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
