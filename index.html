@@ -6,135 +6,122 @@
 <title>MORIDA｜產品使用指南</title>
 
 <style>
-body{font-family:'Noto Sans TC',sans-serif;margin:0;background:#f5f5f5}
-.wrap{max-width:1100px;margin:auto;padding:28px 20px}
-header{text-align:center;margin-bottom:24px}
-header img{width:180px}
-h1{text-align:center;font-size:32px;font-weight:800;margin:20px 0;color:#b3002d}
-.grid{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:32px}
-
-.item{
-background:#fff;width:260px;min-height:300px;border-radius:20px;
-padding:24px 20px;text-align:center;cursor:pointer;
-box-shadow:0 6px 20px rgba(0,0,0,.12);
-transition:.3s;display:flex;flex-direction:column;align-items:center
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;
+  background:#f4f4f4;
 }
-.item:hover{transform:translateY(-6px)}
-.item img{width:140px;height:140px;object-fit:contain;margin-bottom:16px}
-
-.detail-box{
-background:#fff;padding:32px;border-radius:20px;
-box-shadow:0 8px 28px rgba(0,0,0,.12)
+.wrap{
+  max-width:1080px;
+  margin:auto;
+  padding:24px;
 }
-.detail-box img{width:220px;display:block;margin:0 auto 24px}
-.detail-box h2{text-align:center;color:#b3002d}
-.detail-box h3{border-left:4px solid #b3002d;padding-left:10px;margin-top:26px}
-.detail-box p{line-height:1.8;color:#444}
-
-.video-link{
-display:inline-block;
-margin:12px auto 0;
-padding:10px 20px;
-border-radius:999px;
-background:#f0f0f0;
-color:#b3002d;
-font-weight:600;
-text-decoration:none;
+h1{
+  text-align:center;
+  color:#b3002d;
+}
+.grid{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.card{
+  background:#fff;
+  border-radius:16px;
+  padding:20px;
+  width:240px;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.1);
+}
+#view{
+  margin-top:32px;
 }
 
-.back-wrap{display:flex;justify-content:flex-end;margin-bottom:24px}
+/* 影片 */
+.video{
+  max-width:420px;
+  margin:20px auto;
+  text-align:center;
+}
+.video img{
+  width:100%;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.15);
+}
+
+/* 返回鍵（右上） */
 .back-btn{
-padding:10px 22px;border-radius:999px;border:none;
-background:#b3002d;color:#fff;cursor:pointer
+  position:fixed;
+  top:16px;
+  right:16px;
+  background:#fff;
+  border-radius:999px;
+  padding:10px 16px;
+  font-weight:600;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+  cursor:pointer;
+  display:none;
+  z-index:999;
 }
-
-footer{text-align:center;margin:40px 0 20px;color:#666}
-.fade-in{animation:fade .4s}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
-
-@media(max-width:768px){.item{width:100%}}
 </style>
-
-<script>
-function showProduct(id){
-document.querySelector('.grid').style.display='none'
-const area=document.getElementById('product-area')
-area.innerHTML=`
-<div class="detail-box fade-in">
-<div class="back-wrap">
-<button class="back-btn" onclick="goBack()">← 返回產品列表</button>
-</div>
-${document.getElementById(id).innerHTML}
-</div>`
-window.scrollTo({top:0,behavior:'smooth'})
-}
-function goBack(){
-document.getElementById('product-area').innerHTML=''
-document.querySelector('.grid').style.display='flex'
-window.scrollTo({top:0,behavior:'smooth'})
-}
-</script>
 </head>
 
 <body>
+
+<div class="back-btn" onclick="backToMenu()">← 回到上一頁</div>
+
 <div class="wrap">
 
-<header>
-<img src="logo.png" alt="MORIDA LOGO">
-</header>
+<h1>MORIDA 產品操作指南</h1>
 
-<h1>產品使用指南</h1>
-
-<div class="grid">
-<div class="item" onclick="showProduct('p1')"><img src="massage.png"><h3>旋擊按摩儀</h3></div>
-<div class="item" onclick="showProduct('p2')"><img src="comb.png"><h3>磁波能量梳</h3></div>
-<div class="item" onclick="showProduct('p3')"><img src="patch.jpg"><h3>260 能量貼布</h3></div>
-<div class="item" onclick="showProduct('p4')"><img src="water_tank.png"><h3>磁化整水缸</h3></div>
-<div class="item" onclick="showProduct('p5')"><img src="sixqi.png"><h3>六氣口含錠</h3></div>
-<div class="item" onclick="showProduct('p6')"><img src="magic_tea.png"><h3>神纖茶</h3></div>
-<div class="item" onclick="showProduct('p7')"><img src="tea_drop.png"><h3>六氣茶滴精</h3></div>
+<div id="menu" class="grid">
+  <div class="card" onclick="show('p1')">旋擊按摩儀</div>
+  <div class="card" onclick="show('p2')">健康能量梳</div>
 </div>
 
-<div id="product-area" style="margin-top:40px;"></div>
+<div id="view"></div>
 
-<footer>健康自己 ｜ 守護家人 ｜ 關懷社會</footer>
-
-<!-- ===== 旋擊按摩儀 ===== -->
-<div id="p1" style="display:none;">
-<img src="massage.png">
-<h2>旋擊按摩儀｜使用說明</h2>
-
-<h3>操作教學影片</h3>
-<a class="video-link" href="https://www.youtube.com/watch?v=nzwhoRzEmvw" target="_blank">
-▶ 點此觀看教學影片
-</a>
-
-<h3>使用建議</h3>
-<p>每次使用約 15 分鐘，時間到會自動關機。</p>
+<!-- 旋擊按摩儀 -->
+<div id="p1" style="display:none">
+  <h2>旋擊按摩儀</h2>
+  <div class="video">
+    <a href="https://www.youtube.com/watch?v=nzwhoRzEmvw" target="_blank">
+      <img src="https://img.youtube.com/vi/nzwhoRzEmvw/hqdefault.jpg">
+    </a>
+    <div>▶ 點擊觀看操作教學影片</div>
+  </div>
 </div>
 
-<!-- ===== 磁波能量梳 ===== -->
-<div id="p2" style="display:none;">
-<img src="comb.png">
-<h2>磁波能量梳｜使用說明</h2>
-
-<h3>操作教學影片</h3>
-<a class="video-link" href="https://www.youtube.com/watch?v=c0hBzFycHUA" target="_blank">
-▶ 點此觀看教學影片
-</a>
-
-<h3>操作方式</h3>
-<p>LED 與振動功能可單獨或同時使用。</p>
-</div>
-
-<!-- 六氣茶滴精（你原本就有） -->
-<div id="p7" style="display:none;">
-<img src="tea_drop.png">
-<h2>六氣茶滴精｜產品說明</h2>
-<p>純水、普洱茶萃取液，30ml／瓶。</p>
+<!-- 健康能量梳 -->
+<div id="p2" style="display:none">
+  <h2>健康能量梳</h2>
+  <div class="video">
+    <a href="https://www.youtube.com/watch?v=c0hBzFycHUA" target="_blank">
+      <img src="https://img.youtube.com/vi/c0hBzFycHUA/hqdefault.jpg">
+    </a>
+    <div>▶ 點擊觀看操作教學影片</div>
+  </div>
 </div>
 
 </div>
+
+<script>
+function show(id){
+  document.getElementById('view').innerHTML =
+    document.getElementById(id).innerHTML;
+  document.getElementById('menu').style.display = 'none';
+  document.querySelector('.back-btn').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function backToMenu(){
+  document.getElementById('view').innerHTML = '';
+  document.getElementById('menu').style.display = 'flex';
+  document.querySelector('.back-btn').style.display = 'none';
+}
+</script>
+
 </body>
-</html>
 </html>
